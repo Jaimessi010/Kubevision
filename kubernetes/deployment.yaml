@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubevision
+  namespace: kubevision
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubevision
+  template:
+    metadata:
+      labels:
+        app: kubevision
+    spec:
+      containers:
+        - name: web
+          image: kubevision:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi

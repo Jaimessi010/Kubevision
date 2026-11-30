@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KubeVision | Cloud Provider Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="mark">KV</span><div><strong>KubeVision</strong><small>Cloud Provider Demo</small></div></div><span class="environment">DEMO · KUBERNETES</span></header>
+  <main class="layout">
+    <aside class="sidebar"><div class="side-title">DEMOSTRACIÓN</div><a href="#resumen" class="active">Resumen</a><a href="#manifiestos">Manifiestos</a><a href="#validacion">Validación</a><p class="hint">Vista documental. Los estados reales del clúster se verifican con kubectl o Headlamp.</p></aside>
+    <div class="main">
+      <section id="resumen" class="hero"><p class="eyebrow">DEMO DE INFRAESTRUCTURA</p><h1>Aplicaciones Kubernetes con <em>LoadBalancer</em></h1><p>KubeVision es la aplicación de prueba para validar el funcionamiento de Docker Desktop Cloud Provider en un clúster KIND.</p><div class="hero-actions"><a class="btn" href="#manifiestos">Explorar manifiestos</a><a class="btn ghost" href="#validacion">Ver comandos de validación</a></div></section>
+      <section class="metrics" aria-label="Componentes"><article class="metric"><span>01 / CONTENEDOR</span><strong>Nginx</strong><p>Sirve esta aplicación web.</p></article><article class="metric"><span>02 / KUBERNETES</span><strong>Deployment</strong><p>Define la réplica de la app.</p></article><article class="metric"><span>03 / EXPOSICIÓN</span><strong>LoadBalancer</strong><p>Servicio que probará el proveedor.</p></article></section>
+      <section id="manifiestos" class="panel"><div class="section-heading"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Explorador de manifiestos</h2><p>Selecciona un recurso para consultar el YAML real incluido en esta imagen.</p></div><span class="chip">ARCHIVOS REALES</span></div><div class="viewer"><nav class="files" aria-label="Manifiestos"><button type="button" data-manifest="namespace.yaml" class="selected">namespace.yaml</button><button type="button" data-manifest="deployment.yaml">deployment.yaml</button><button type="button" data-manifest="service.yaml">service.yaml</button></nav><div class="source"><div class="source-head"><span id="filename">namespace.yaml</span><button id="copy" type="button">Copiar YAML</button></div><pre id="yaml" aria-live="polite">Cargando manifiesto...</pre></div></div></section>
+      <section id="validacion" class="panel"><div class="section-heading"><div><p class="eyebrow">PRUEBAS FUNCIONALES</p><h2>Validación del LoadBalancer</h2><p>Estos comandos consultan el clúster real. Esta web no inventa estados ni IPs.</p></div></div><div class="commands"><code>kubectl get deployments,pods -n kubevision</code><code>kubectl get svc kubevision -n kubevision -o wide</code><code>kubectl describe svc kubevision -n kubevision</code></div><p class="hint">El objetivo es observar un EXTERNAL-IP asignado y acceder a la app desde esa dirección. Puede requerir configuración de red según Docker Desktop y KIND.</p></section>
+      <footer>Proyecto académico de demostración · KubeVision · La validación de CI/CD e IA permanece en el repositorio principal.</footer>
+    </div>
+  </main>
+</body>
+</html>

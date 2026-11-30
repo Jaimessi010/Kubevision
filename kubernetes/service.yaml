@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubevision
+  namespace: kubevision
+spec:
+  type: LoadBalancer
+  selector:
+    app: kubevision
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
