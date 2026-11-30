@@ -1,23 +1,284 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>KubeVision | Cloud Provider Demo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KubeVision | Kubernetes Dashboard</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
 </head>
+
 <body>
-  <header class="topbar"><div class="brand"><span class="mark">KV</span><div><strong>KubeVision</strong><small>Cloud Provider Demo</small></div></div><span class="environment">DEMO · KUBERNETES</span></header>
-  <main class="layout">
-    <aside class="sidebar"><div class="side-title">DEMOSTRACIÓN</div><a href="#resumen" class="active">Resumen</a><a href="#manifiestos">Manifiestos</a><a href="#validacion">Validación</a><p class="hint">Vista documental. Los estados reales del clúster se verifican con kubectl o Headlamp.</p></aside>
-    <div class="main">
-      <section id="resumen" class="hero"><p class="eyebrow">DEMO DE INFRAESTRUCTURA</p><h1>Aplicaciones Kubernetes con <em>LoadBalancer</em></h1><p>KubeVision es la aplicación de prueba para validar el funcionamiento de Docker Desktop Cloud Provider en un clúster KIND.</p><div class="hero-actions"><a class="btn" href="#manifiestos">Explorar manifiestos</a><a class="btn ghost" href="#validacion">Ver comandos de validación</a></div></section>
-      <section class="metrics" aria-label="Componentes"><article class="metric"><span>01 / CONTENEDOR</span><strong>Nginx</strong><p>Sirve esta aplicación web.</p></article><article class="metric"><span>02 / KUBERNETES</span><strong>Deployment</strong><p>Define la réplica de la app.</p></article><article class="metric"><span>03 / EXPOSICIÓN</span><strong>LoadBalancer</strong><p>Servicio que probará el proveedor.</p></article></section>
-      <section id="manifiestos" class="panel"><div class="section-heading"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Explorador de manifiestos</h2><p>Selecciona un recurso para consultar el YAML real incluido en esta imagen.</p></div><span class="chip">ARCHIVOS REALES</span></div><div class="viewer"><nav class="files" aria-label="Manifiestos"><button type="button" data-manifest="namespace.yaml" class="selected">namespace.yaml</button><button type="button" data-manifest="deployment.yaml">deployment.yaml</button><button type="button" data-manifest="service.yaml">service.yaml</button></nav><div class="source"><div class="source-head"><span id="filename">namespace.yaml</span><button id="copy" type="button">Copiar YAML</button></div><pre id="yaml" aria-live="polite">Cargando manifiesto...</pre></div></div></section>
-      <section id="validacion" class="panel"><div class="section-heading"><div><p class="eyebrow">PRUEBAS FUNCIONALES</p><h2>Validación del LoadBalancer</h2><p>Estos comandos consultan el clúster real. Esta web no inventa estados ni IPs.</p></div></div><div class="commands"><code>kubectl get deployments,pods -n kubevision</code><code>kubectl get svc kubevision -n kubevision -o wide</code><code>kubectl describe svc kubevision -n kubevision</code></div><p class="hint">El objetivo es observar un EXTERNAL-IP asignado y acceder a la app desde esa dirección. Puede requerir configuración de red según Docker Desktop y KIND.</p></section>
-      <footer>Proyecto académico de demostración · KubeVision · La validación de CI/CD e IA permanece en el repositorio principal.</footer>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo">K</div>
+        <div class="brand-name">
+          <strong>KubeVision</strong>
+          <span>Infrastructure Lab</span>
+        </div>
+      </a>
+
+      <nav class="navigation">
+        <a href="#inicio" class="nav-link active">Overview</a>
+        <a href="#arquitectura" class="nav-link">Arquitectura</a>
+        <a href="#manifiestos" class="nav-link">Manifiestos</a>
+        <a href="#validacion" class="nav-link">Validación</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="environment">
+          Entorno de demostración
+        </span>
+      </div>
     </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PRESENTACION -->
+    <section class="intro" id="inicio">
+      <div class="intro-content">
+        <div class="section-label">KUBERNETES / CLOUD INFRASTRUCTURE</div>
+
+        <h1>Infrastructure Overview</h1>
+
+        <p>
+          Entorno de demostración para validar el despliegue de
+          aplicaciones Kubernetes y su exposición mediante
+          Docker Desktop Cloud Provider.
+        </p>
+      </div>
+
+      <div class="intro-actions">
+        <a href="#manifiestos" class="btn btn-primary">
+          Explorar manifiestos
+        </a>
+        <a href="#validacion" class="btn btn-outline">
+          Ver validaciones
+        </a>
+      </div>
+    </section>
+
+    <!-- INFORMACION GENERAL -->
+    <section class="summary-grid">
+      <article class="summary-card">
+        <div class="summary-label">APLICACIÓN</div>
+        <div class="summary-value">KubeVision</div>
+        <p>Aplicación web de demostración</p>
+        <span class="summary-meta">Nginx / HTML / CSS / JS</span>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-label">ORQUESTADOR</div>
+        <div class="summary-value">Kubernetes</div>
+        <p>Despliegue mediante KIND</p>
+        <span class="summary-meta">Deployment + Service</span>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-label">SERVICIO</div>
+        <div class="summary-value">LoadBalancer</div>
+        <p>Exposición de la aplicación</p>
+        <span class="summary-meta">Validación pendiente del clúster</span>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-label">PROVEEDOR</div>
+        <div class="summary-value">Cloud Provider</div>
+        <p>Proyecto principal de automatización</p>
+        <span class="summary-meta">Docker Desktop + KIND</span>
+      </article>
+    </section>
+
+    <!-- ARQUITECTURA -->
+    <section id="arquitectura" class="content-section">
+      <div class="section-header">
+        <div>
+          <span class="section-label">INFRAESTRUCTURA</span>
+          <h2>Arquitectura de despliegue</h2>
+          <p>Componentes que participan en la demostración.</p>
+        </div>
+      </div>
+
+      <div class="architecture-grid">
+        <article class="architecture-card">
+          <div class="architecture-number">01</div>
+          <div class="architecture-body">
+            <h3>Aplicación web</h3>
+            <p>
+              Interfaz KubeVision servida mediante
+              Nginx dentro de un contenedor Docker.
+            </p>
+            <span class="tech-tag">Nginx</span>
+          </div>
+        </article>
+
+        <article class="architecture-card">
+          <div class="architecture-number">02</div>
+          <div class="architecture-body">
+            <h3>Kubernetes Deployment</h3>
+            <p>
+              Define la aplicación, su imagen y
+              las réplicas que ejecutará KIND.
+            </p>
+            <span class="tech-tag">Deployment</span>
+          </div>
+        </article>
+
+        <article class="architecture-card">
+          <div class="architecture-number">03</div>
+          <div class="architecture-body">
+            <h3>Servicio LoadBalancer</h3>
+            <p>
+              Permite comprobar la asignación
+              de direcciones IP mediante el proveedor.
+            </p>
+            <span class="tech-tag">Service</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MANIFIESTOS -->
+    <section id="manifiestos" class="content-section">
+      <div class="section-header">
+        <div>
+          <span class="section-label">CONFIGURACIÓN</span>
+          <h2>Explorador de manifiestos</h2>
+          <p>
+            Consulta los archivos YAML utilizados para
+            desplegar KubeVision en Kubernetes.
+          </p>
+        </div>
+        <span class="section-status">3 manifiestos</span>
+      </div>
+
+      <div class="manifest-panel">
+        <div class="manifest-toolbar">
+          <div class="manifest-tabs">
+            <button class="manifest-tab active"
+                    data-manifest="namespace.yaml">
+              namespace.yaml
+            </button>
+
+            <button class="manifest-tab"
+                    data-manifest="deployment.yaml">
+              deployment.yaml
+            </button>
+
+            <button class="manifest-tab"
+                    data-manifest="service.yaml">
+              service.yaml
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-info">
+          <div class="editor-file">
+            <span class="file-dot"></span>
+            <span id="filename">namespace.yaml</span>
+          </div>
+
+          <button id="copy" class="copy-button" type="button">
+            Copiar código
+          </button>
+        </div>
+
+        <div class="code-container">
+          <pre><code id="yaml">Cargando manifiesto...</code></pre>
+        </div>
+
+        <div class="editor-footer">
+          <span>YAML · Kubernetes</span>
+          <span id="editor-lines">-- líneas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALIDACION -->
+    <section id="validacion" class="content-section">
+      <div class="section-header">
+        <div>
+          <span class="section-label">VERIFICACIÓN</span>
+          <h2>Validación del entorno</h2>
+          <p>
+            Comandos para comprobar el despliegue
+            y el funcionamiento del LoadBalancer.
+          </p>
+        </div>
+      </div>
+
+      <div class="validation-grid">
+        <article class="validation-card">
+          <div class="validation-top">
+            <span class="validation-step">01</span>
+            <h3>Verificar Pods</h3>
+          </div>
+          <p>
+            Consulta los Pods desplegados dentro
+            del namespace kubevision.
+          </p>
+          <div class="command-line">
+            <code>kubectl get pods -n kubevision</code>
+            <button data-copy-command="kubectl get pods -n kubevision">
+              Copiar
+            </button>
+          </div>
+        </article>
+
+        <article class="validation-card">
+          <div class="validation-top">
+            <span class="validation-step">02</span>
+            <h3>Verificar servicio</h3>
+          </div>
+          <p>
+            Comprueba la dirección IP externa
+            asignada al servicio LoadBalancer.
+          </p>
+          <div class="command-line">
+            <code>kubectl get svc -n kubevision</code>
+            <button data-copy-command="kubectl get svc -n kubevision">
+              Copiar
+            </button>
+          </div>
+        </article>
+
+        <article class="validation-card">
+          <div class="validation-top">
+            <span class="validation-step">03</span>
+            <h3>Inspeccionar LoadBalancer</h3>
+          </div>
+          <p>
+            Muestra los detalles del servicio,
+            sus puertos y los eventos registrados.
+          </p>
+          <div class="command-line">
+            <code>kubectl describe svc kubevision -n kubevision</code>
+            <button data-copy-command="kubectl describe svc kubevision -n kubevision">
+              Copiar
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>Información del entorno</strong>
+        <p>
+          Los comandos deben ejecutarse en una terminal
+          conectada al clúster. Esta interfaz muestra
+          configuración y documentación; no consulta
+          automáticamente el estado de Kubernetes.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 KubeVision — Infrastructure Lab</span>
+      <span>Docker · Kubernetes · KIND · Cloud Provider</span>
+    </footer>
+
   </main>
 </body>
 </html>
